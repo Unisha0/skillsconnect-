@@ -1,0 +1,63 @@
+{% load static %}
+<nav id="main-navbar" class="navbar-sticky bg-navy text-white transition-shadow duration-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      {# Logo #}
+      <a href="{% url 'core:home' %}" class="flex items-center gap-3 flex-shrink-0">
+        {# Logo placeholder — replace src when client supplies logo #}
+        <div class="w-9 h-9 bg-teal rounded-md flex items-center justify-center font-bold text-lg">SC</div>
+        <div class="leading-tight">
+          <div class="font-bold text-base tracking-tight">SkillsConnect</div>
+          <div class="text-xs text-teal-light tracking-widest uppercase">Recruitment</div>
+        </div>
+      </a>
+
+      {# Desktop Nav Links #}
+      <div class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <a href="{% url 'core:home' %}" class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors {% if request.resolver_match.url_name == 'home' %}text-gold{% endif %}">Home</a>
+        <a href="{% url 'core:about' %}" class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors {% if request.resolver_match.url_name == 'about' %}text-gold{% endif %}">About</a>
+        <a href="{% url 'employers:for_employers' %}" class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors {% if request.resolver_match.url_name == 'for_employers' %}text-gold{% endif %}">For Employers</a>
+        <a href="{% url 'candidates:for_candidates' %}" class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors {% if request.resolver_match.url_name == 'for_candidates' %}text-gold{% endif %}">For Candidates</a>
+        <a href="{% url 'baker:baker_program' %}" class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors {% if request.resolver_match.url_name == 'baker_program' %}text-gold{% endif %}">Baker Program</a>
+        <a href="{% url 'industries:industries' %}" class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors {% if request.resolver_match.url_name == 'industries' %}text-gold{% endif %}">Industries</a>
+        <a href="{% url 'jobs:list' %}" class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors {% if request.resolver_match.url_name == 'list' %}text-gold{% endif %}">Jobs</a>
+        <a href="{% url 'contact:contact' %}" class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors {% if request.resolver_match.url_name == 'contact' %}text-gold{% endif %}">Contact</a>
+      </div>
+
+      {# Desktop CTA Buttons #}
+      <div class="hidden lg:flex items-center gap-2">
+        <a href="{% url 'candidates:for_candidates' %}" class="btn-outline-white text-sm py-2 px-4">Find Work</a>
+        <a href="{% url 'employers:for_employers' %}" class="btn-gold text-sm py-2 px-4">Post a Job</a>
+      </div>
+
+      {# Mobile Hamburger #}
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-md hover:bg-white/10 transition-colors" aria-label="Open menu">
+        <svg class="w-6 h-6 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  {# Mobile Menu #}
+  <div id="mobile-menu" class="mobile-menu lg:hidden bg-navy-dark border-t border-white/10">
+    <div class="px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="{% url 'core:home' %}" class="block px-3 py-2.5 rounded-md hover:bg-white/10 transition-colors">Home</a>
+      <a href="{% url 'core:about' %}" class="block px-3 py-2.5 rounded-md hover:bg-white/10 transition-colors">About Us</a>
+      <a href="{% url 'employers:for_employers' %}" class="block px-3 py-2.5 rounded-md hover:bg-white/10 transition-colors">For Employers</a>
+      <a href="{% url 'candidates:for_candidates' %}" class="block px-3 py-2.5 rounded-md hover:bg-white/10 transition-colors">For Candidates</a>
+      <a href="{% url 'baker:baker_program' %}" class="block px-3 py-2.5 rounded-md hover:bg-white/10 transition-colors">Baker Program</a>
+      <a href="{% url 'industries:industries' %}" class="block px-3 py-2.5 rounded-md hover:bg-white/10 transition-colors">Industries</a>
+      <a href="{% url 'jobs:list' %}" class="block px-3 py-2.5 rounded-md hover:bg-white/10 transition-colors">Browse Jobs</a>
+      <a href="{% url 'core:process' %}" class="block px-3 py-2.5 rounded-md hover:bg-white/10 transition-colors">Our Process</a>
+      <a href="{% url 'core:visa_support' %}" class="block px-3 py-2.5 rounded-md hover:bg-white/10 transition-colors">Visa Support</a>
+      <a href="{% url 'faqs:faqs' %}" class="block px-3 py-2.5 rounded-md hover:bg-white/10 transition-colors">FAQs</a>
+      <a href="{% url 'contact:contact' %}" class="block px-3 py-2.5 rounded-md hover:bg-white/10 transition-colors">Contact</a>
+      <div class="pt-3 pb-1 flex gap-2">
+        <a href="{% url 'candidates:for_candidates' %}" class="btn-outline-white text-sm flex-1 text-center">Find Work</a>
+        <a href="{% url 'employers:for_employers' %}" class="btn-gold text-sm flex-1 text-center">Post a Job</a>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% load static sc_tags %}
+
+{% block title %}Baker Training Program Australia | Nepal to Australia Baker Placement | SkillsConnect{% endblock %}
+{% block meta_description %}SkillsConnect runs a 9–12 month baker training program in Nepal, certifying graduates and placing them in Australian bakeries via the 482 employer-sponsored visa.{% endblock %}
+
+{% block extra_head %}
+<style>
+input[type="text"],input[type="email"],input[type="tel"],input[type="number"],textarea,select{display:block;width:100%;padding:.625rem .875rem;border:1.5px solid #d1d5db;border-radius:.375rem;font-size:.9375rem;background:#fff;color:#2d3748;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#14919b;box-shadow:0 0 0 3px rgba(20,145,155,.15)}
+input[type="checkbox"]{width:1.1rem;height:1.1rem;accent-color:#14919b;margin-top:.2rem}
+</style>
+{% endblock %}
+
+{% block content %}
+
+{# Hero #}
+<section class="page-hero text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="section-tag section-tag-gold">FLAGSHIP PROGRAM</span>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white mt-2 mb-4">From Nepal's Kitchens to Australia's Best Bakeries.</h1>
+    <p class="text-gray-300 text-lg max-w-2xl">SkillsConnect runs one of the only structured baker training programs designed specifically to produce Australian-ready bakers from Nepal. 9–12 months of hands-on training. Certified qualification. A job in Australia waiting at the end.</p>
+    <div class="flex flex-col sm:flex-row gap-3 mt-6">
+      <a href="#employer-form" class="btn-gold">I'm an Employer — I Need Bakers &darr;</a>
+      <a href="#apply-form" class="btn-outline-white">I Want to Join the Program &darr;</a>
+    </div>
+  </div>
+</section>
+
+{# The Problem We Solve #}
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <span class="section-tag">THE PROBLEM WE SOLVE</span>
+      <h2 class="text-3xl font-bold text-navy mt-1">Two Problems. One Solution.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-red-50 rounded-2xl p-6 border border-red-100">
+        <div class="text-2xl mb-3">🇦🇺</div>
+        <h3 class="font-bold text-red-800 mb-2">For Australian Employers</h3>
+        <p class="text-red-700 text-sm">Australia has a serious shortage of qualified bakers and pastry chefs. Local talent pools are thin — bakery owners are turning away customers because they simply can't find staff.</p>
+      </div>
+      <div class="bg-blue-50 rounded-2xl p-6 border border-blue-100">
+        <div class="text-2xl mb-3">🇳🇵</div>
+        <h3 class="font-bold text-blue-800 mb-2">For Workers in Nepal</h3>
+        <p class="text-blue-700 text-sm">Nepal has a rich culinary tradition and thousands of young people eager to build international careers — but lack the formal certification and visa pathway to access Australian employment.</p>
+      </div>
+      <div class="bg-teal/10 rounded-2xl p-6 border border-teal/20">
+        <div class="text-2xl mb-3">✅</div>
+        <h3 class="font-bold text-teal-dark mb-2">Our Solution</h3>
+        <p class="text-gray-700 text-sm">We close both gaps simultaneously. We train workers in Nepal, certify them, and place them with Australian bakery employers through the 482 employer-sponsored visa. <strong>Everyone wins.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Program Details #}
+<section class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <span class="section-tag">PROGRAM DETAILS</span>
+        <h2 class="text-3xl font-bold text-navy mt-1 mb-6">How the Program Works</h2>
+        <dl class="space-y-4">
+          {% for label, value in "Duration,9–12 months (full program)|Location,Nepal — training school (name & location to be supplied by client)|Training Covers,Bread & pastry production · Cake decorating · Food hygiene & safety · Australian kitchen standards · Basic English|Certification,Formal certificate — recognised for 482 visa skills assessment (confirm with migration partner)|Class Size,[To be supplied by client]|Intakes Per Year,[To be supplied by client]|Placement Rate,[To be supplied by client]% of graduates placed"|split:"|" %}
+          <div class="flex gap-3 bg-white rounded-xl p-4 border border-gray-100">
+            <div class="font-semibold text-navy text-sm w-36 flex-shrink-0">{{ label }}</div>
+            <div class="text-gray-600 text-sm">{{ value }}</div>
+          </div>
+          {% endfor %}
+        </dl>
+      </div>
+      <div class="bg-navy text-white rounded-2xl p-8">
+        <h3 class="text-xl font-bold mb-5">Training Curriculum</h3>
+        <ul class="space-y-3">
+          {% for item in "Bread & pastry production fundamentals,Advanced cake decorating techniques,Patisserie and dessert creation,Food hygiene & HACCP safety standards,Australian kitchen standards & equipment,Portion control & commercial production,Basic English for the workplace,Customer service & communication"|split:"," %}
+          <li class="flex items-center gap-2.5 text-gray-300 text-sm">
+            <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            {{ item }}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# For Employers #}
+<section class="py-16 bg-white" id="employer-form">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center mb-10">
+      <span class="section-tag">FOR BAKERY EMPLOYERS</span>
+      <h2 class="text-3xl font-bold text-navy mt-1">Order a Trained Baker for Your Business.</h2>
+      <p class="text-gray-600 mt-3">Tell us how many bakers you need and when. We enrol candidates into the next intake, train them to your industry standard, manage their 482 visa sponsorship, and deliver them to your bakery ready to work. <strong>You sponsor the visa — we do everything else.</strong></p>
+      <div class="bg-gold/10 rounded-xl p-4 mt-5 text-sm text-navy border border-gold/20">
+        <strong>Timeline:</strong> Approx. 12–16 months from employer inquiry to baker starting work (training + visa processing).
+      </div>
+    </div>
+    <div class="text-center">
+      <a href="{% url 'employers:for_employers' %}#inquiry-form" class="btn-gold text-base py-3 px-8">Talk to Us About Your Bakery Staffing &rarr;</a>
+    </div>
+  </div>
+</section>
+
+{# For Candidates #}
+<section class="py-16 bg-navy text-white" id="apply-form">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <span class="section-tag section-tag-gold">JOIN THE PROGRAM</span>
+        <h2 class="text-3xl font-bold mt-1 mb-5">Who Should Apply?</h2>
+        <p class="text-gray-300 mb-4">Young people in Nepal with a passion for baking. No prior formal training required — just motivation, commitment, and availability for the full 9–12 month program.</p>
+        <h3 class="font-bold text-gold mb-3">What You Get</h3>
+        <ul class="space-y-2 text-gray-300 text-sm">
+          {% for benefit in "Hands-on bakery training in a professional kitchen,Formal certificate recognised for Australian 482 visa,English language support throughout the program,Guaranteed job interview with Australian employer on graduation,482 visa sponsorship if selected by an employer,Support from our team before and after you arrive in Australia"|split:"," %}
+          <li class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            {{ benefit }}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      {# Application Form #}
+      <div class="bg-white rounded-2xl p-7">
+        <h3 class="text-xl font-bold text-navy mb-5">Apply for the Baker Program</h3>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="form-label">{{ form.full_name.label }} *</label>
+              {{ form.full_name }}
+              {% if form.full_name.errors %}<p class="form-error">{{ form.full_name.errors.0 }}</p>{% endif %}
+            </div>
+            <div>
+              <label class="form-label">{{ form.email.label }} *</label>
+              {{ form.email }}
+              {% if form.email.errors %}<p class="form-error">{{ form.email.errors.0 }}</p>{% endif %}
+            </div>
+            <div>
+              <label class="form-label">{{ form.phone.label }}</label>
+              {{ form.phone }}
+            </div>
+            <div>
+              <label class="form-label">{{ form.age.label }}</label>
+              {{ form.age }}
+            </div>
+            <div class="sm:col-span-2">
+              <label class="form-label">{{ form.current_city.label }} *</label>
+              {{ form.current_city }}
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">{{ form.motivation.label }} *</label>
+            {{ form.motivation }}
+            {% if form.motivation.errors %}<p class="form-error">{{ form.motivation.errors.0 }}</p>{% endif %}
+          </div>
+          <div class="mb-4 flex items-start gap-2">
+            {{ form.prior_experience }}
+            <label class="text-sm text-gray-700 form-label mb-0">{{ form.prior_experience.label }}</label>
+          </div>
+          <div class="mb-5 flex items-start gap-2">
+            {{ form.availability }}
+            <label class="text-sm text-gray-700 form-label mb-0">{{ form.availability.label }}</label>
+          </div>
+          <button type="submit" class="btn-gold w-full justify-center py-3">Apply for the Baker Program &rarr;</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Graduate Stories #}
+{% if graduates %}
+<section class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="section-tag">SUCCESS STORIES</span>
+      <h2 class="text-3xl font-bold text-navy mt-1">Baker Graduate Stories</h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for grad in graduates %}
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+        {% if grad.photo %}<img src="{{ grad.photo.url }}" alt="{{ grad.name }}" class="w-16 h-16 rounded-full object-cover mb-4">{% endif %}
+        <h3 class="font-bold text-navy">{{ grad.name }}</h3>
+        <p class="text-sm text-teal mb-3">Baker at {{ grad.bakery_name }}, {{ grad.city }}</p>
+        <p class="text-gray-600 text-sm">{{ grad.story }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

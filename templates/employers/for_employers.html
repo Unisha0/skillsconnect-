@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static sc_tags %}
+
+{% block title %}Hire Skilled Workers in Australia | 482 Visa Recruitment | SkillsConnect Gold Coast{% endblock %}
+{% block meta_description %}Find pre-vetted, visa-ready workers for your Australian business. SkillsConnect manages sourcing, 482 visa lodgement, and onboarding. Gold Coast based.{% endblock %}
+
+{% block extra_head %}
+<style>
+input[type="text"],input[type="email"],input[type="tel"],input[type="number"],textarea,select{display:block;width:100%;padding:.625rem .875rem;border:1.5px solid #d1d5db;border-radius:.375rem;font-size:.9375rem;background:#fff;color:#2d3748;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#14919b;box-shadow:0 0 0 3px rgba(20,145,155,.15)}
+input[type="checkbox"]{width:1.1rem;height:1.1rem;accent-color:#14919b}
+</style>
+{% endblock %}
+
+{% block content %}
+
+{# Hero #}
+<section class="page-hero text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="section-tag section-tag-gold">FOR EMPLOYERS</span>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white mt-2 mb-4">Find the Skilled Workers Your Business Needs — Without the Headache.</h1>
+    <p class="text-gray-300 text-lg max-w-2xl">SkillsConnect manages everything from candidate sourcing and skills verification to visa lodgement and onboarding support. You focus on your business.</p>
+  </div>
+</section>
+
+{# Services #}
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <span class="section-tag">WHAT WE DELIVER</span>
+      <h2 class="text-3xl font-bold text-navy mt-1">Our Employer Services</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for service, desc in "Workforce Solutions & Placement,We source pre-vetted job-ready candidates matched to your role — permanent contract and temporary placements.|482 Employer Sponsor Visa,We guide you through the entire employer-sponsored visa process from nomination to approval. Our migration partners handle compliance.|Migration Advisory,Long-term staffing plans that solve your recurring skill gaps not just today's vacancy.|Baker Talent Pipeline,Order trained bakers from Nepal. We run the 9–12 month training program then supply your bakery with certified bakers on 482 visas.|Aged Care Staffing,Specialist placement of aged care workers — carers nurses support staff — from our global network.|Healthcare Staffing,Allied health and clinical support placement with full Australian registration verification.|Employer Support & Continuity,Ongoing support post-placement — replacement guarantees onboarding help and retention planning.|Compliance & Reporting,Full record-keeping and compliance documentation for your sponsor obligations under Australian immigration law."|split:"|" %}
+      <div class="bg-gray-50 rounded-xl p-5 border border-gray-100">
+        <div class="w-10 h-10 bg-teal/10 rounded-lg flex items-center justify-center mb-3">
+          <svg class="w-5 h-5 text-teal" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        </div>
+        <h3 class="font-bold text-navy text-sm mb-1">{{ service }}</h3>
+        <p class="text-gray-600 text-sm">{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# How to Hire #}
+<section class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <span class="section-tag">HOW IT WORKS</span>
+      <h2 class="text-3xl font-bold text-navy mt-1">How to Hire Through SkillsConnect</h2>
+    </div>
+    <div class="max-w-3xl mx-auto space-y-5">
+      {% for num, title, desc in "1,Post Your Role,Fill in our simple job brief form (5 minutes). Tell us what skills experience level and location you need.|2,We Source & Screen,We match from our active candidate pool and run full skills/background checks.|3,You Interview,We present a shortlist of 3–5 qualified candidates. You choose who you meet.|4,We Manage the Visa,For overseas candidates our migration partners lodge and manage the 482 sponsor visa application.|5,Placement & Onboarding,Your new team member starts. We support the first 30 days to ensure a smooth transition."|split:"|" %}
+      <div class="flex items-start gap-4 bg-white rounded-xl p-5 shadow-sm">
+        <div class="process-step-number flex-shrink-0">{{ num }}</div>
+        <div>
+          <h3 class="font-bold text-navy">{{ title }}</h3>
+          <p class="text-gray-600 text-sm mt-1">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Inquiry Form #}
+<section class="py-16 bg-white" id="inquiry-form">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="section-tag">GET STARTED</span>
+      <h2 class="text-3xl font-bold text-navy mt-1">Post a Job Today</h2>
+      <p class="text-gray-500 mt-2">Tell us what you need and our team will be in touch within 1 business day.</p>
+    </div>
+    <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 shadow-sm">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="grid sm:grid-cols-2 gap-5 mb-5">
+          <div>
+            <label class="form-label">{{ form.business_name.label }} *</label>
+            {{ form.business_name }}
+            {% if form.business_name.errors %}<p class="form-error">{{ form.business_name.errors.0 }}</p>{% endif %}
+          </div>
+          <div>
+            <label class="form-label">{{ form.contact_person.label }} *</label>
+            {{ form.contact_person }}
+            {% if form.contact_person.errors %}<p class="form-error">{{ form.contact_person.errors.0 }}</p>{% endif %}
+          </div>
+          <div>
+            <label class="form-label">{{ form.email.label }} *</label>
+            {{ form.email }}
+            {% if form.email.errors %}<p class="form-error">{{ form.email.errors.0 }}</p>{% endif %}
+          </div>
+          <div>
+            <label class="form-label">{{ form.phone.label }}</label>
+            {{ form.phone }}
+          </div>
+          <div>
+            <label class="form-label">{{ form.industry.label }} *</label>
+            {{ form.industry }}
+            {% if form.industry.errors %}<p class="form-error">{{ form.industry.errors.0 }}</p>{% endif %}
+          </div>
+          <div>
+            <label class="form-label">{{ form.role_needed.label }} *</label>
+            {{ form.role_needed }}
+            {% if form.role_needed.errors %}<p class="form-error">{{ form.role_needed.errors.0 }}</p>{% endif %}
+          </div>
+          <div>
+            <label class="form-label">{{ form.number_of_workers.label }}</label>
+            {{ form.number_of_workers }}
+          </div>
+          <div class="flex items-start gap-3 pt-6">
+            {{ form.visa_required }}
+            <label class="text-sm text-gray-700">{{ form.visa_required.label }}</label>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label class="form-label">{{ form.message.label }}</label>
+          {{ form.message }}
+        </div>
+        <button type="submit" class="btn-primary w-full justify-center py-3 text-base">Submit Inquiry &rarr;</button>
+        <p class="text-center text-xs text-gray-400 mt-3">Our team will respond within 1 business day.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Frequently Asked Questions | SkillsConnect Recruitment{% endblock %}
+{% block meta_description %}Answers to common questions about hiring skilled workers in Australia, the 482 employer-sponsored visa, the Baker Training Program, and more.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="section-tag section-tag-gold">HELP</span>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white mt-2 mb-4">Frequently Asked Questions</h1>
+    <p class="text-gray-300 text-lg">Find answers to the most common questions from employers, candidates, and baker program applicants.</p>
+  </div>
+</section>
+
+<section class="py-16 bg-gray-50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+    {# Tab Nav #}
+    <div class="flex flex-wrap gap-2 justify-center">
+      <a href="#employers" class="bg-navy text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-navy-light transition-colors">For Employers</a>
+      <a href="#candidates" class="bg-white text-navy border border-gray-200 px-5 py-2 rounded-full text-sm font-semibold hover:bg-gray-50 transition-colors">For Candidates</a>
+      <a href="#baker" class="bg-white text-navy border border-gray-200 px-5 py-2 rounded-full text-sm font-semibold hover:bg-gray-50 transition-colors">Baker Program</a>
+    </div>
+
+    {# Employer FAQs #}
+    {% if employer_faqs %}
+    <div id="employers">
+      <h2 class="text-2xl font-bold text-navy mb-5 pb-3 border-b border-gray-200">For Employers</h2>
+      <div class="space-y-3">
+        {% for faq in employer_faqs %}
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+          <button class="faq-question w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+            <span class="font-semibold text-navy text-sm">{{ faq.question }}</span>
+            <svg class="faq-icon w-5 h-5 text-teal flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">{{ faq.answer|linebreaks }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {# Candidate FAQs #}
+    {% if candidate_faqs %}
+    <div id="candidates">
+      <h2 class="text-2xl font-bold text-navy mb-5 pb-3 border-b border-gray-200">For Candidates</h2>
+      <div class="space-y-3">
+        {% for faq in candidate_faqs %}
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+          <button class="faq-question w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+            <span class="font-semibold text-navy text-sm">{{ faq.question }}</span>
+            <svg class="faq-icon w-5 h-5 text-teal flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">{{ faq.answer|linebreaks }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {# Baker FAQs #}
+    {% if baker_faqs %}
+    <div id="baker">
+      <h2 class="text-2xl font-bold text-navy mb-5 pb-3 border-b border-gray-200">Baker Training Program</h2>
+      <div class="space-y-3">
+        {% for faq in baker_faqs %}
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+          <button class="faq-question w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+            <span class="font-semibold text-navy text-sm">{{ faq.question }}</span>
+            <svg class="faq-icon w-5 h-5 text-teal flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">{{ faq.answer|linebreaks }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if not employer_faqs and not candidate_faqs and not baker_faqs %}
+    <div class="text-center py-12 text-gray-400">
+      <p>FAQs will appear here once added via the admin panel.</p>
+    </div>
+    {% endif %}
+
+    {# Still have questions #}
+    <div class="bg-navy text-white rounded-2xl p-8 text-center">
+      <h3 class="text-xl font-bold mb-2">Still Have Questions?</h3>
+      <p class="text-gray-300 mb-5">Our team is happy to answer any questions you have about the recruitment process, visa requirements, or the Baker Program.</p>
+      <a href="{% url 'contact:contact' %}" class="btn-gold">Contact Our Team &rarr;</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

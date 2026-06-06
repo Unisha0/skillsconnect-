@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static sc_tags %}
+
+{% block title %}About SkillsConnect Recruitment | Gold Coast Recruitment Agency{% endblock %}
+{% block meta_description %}About SkillsConnect Recruitment — a Gold Coast-based recruitment agency built on one belief: skilled workers deserve real opportunities and great employers deserve reliable teams.{% endblock %}
+
+{% block content %}
+
+{# Page Hero #}
+<section class="page-hero text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="section-tag section-tag-gold">WHO WE ARE</span>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white mt-2 mb-4">About SkillsConnect Recruitment</h1>
+    <p class="text-lg text-gray-300 max-w-2xl">A Gold Coast recruitment agency built on one belief: skilled workers deserve real opportunities, and great employers deserve reliable teams.</p>
+  </div>
+</section>
+
+{# Our Story #}
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="section-tag">OUR STORY</span>
+        <h2 class="text-3xl font-bold text-navy mt-1 mb-5">Why We Started</h2>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          SkillsConnect Recruitment was founded with a clear purpose: to solve Australia's growing skilled worker shortage by building direct pipelines between dedicated workers overseas and the employers who need them most.
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          Based in Gold Coast, Queensland, we partner with migration services and training institutions — most notably our bakery training school in Nepal — to deliver workers who are not just available, but truly job-ready.
+        </p>
+        <p class="text-gray-600 leading-relaxed">
+          We specialise in the 482 employer-sponsored visa pathway, giving both employers and workers a structured, compliant route to long-term employment in Australia.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-navy text-white rounded-2xl p-6 text-center">
+          <div class="text-3xl font-extrabold text-gold mb-1">{{ site.workers_placed }}+</div>
+          <div class="text-sm text-gray-300">Workers Placed</div>
+        </div>
+        <div class="bg-teal text-white rounded-2xl p-6 text-center">
+          <div class="text-3xl font-extrabold text-white mb-1">{{ site.employer_partners }}+</div>
+          <div class="text-sm text-gray-100">Employer Partners</div>
+        </div>
+        <div class="bg-gray-50 rounded-2xl p-6 text-center border border-gray-100">
+          <div class="text-3xl font-extrabold text-navy mb-1">{{ site.years_experience }}+</div>
+          <div class="text-sm text-gray-500">Years Experience</div>
+        </div>
+        <div class="bg-gold text-navy rounded-2xl p-6 text-center">
+          <div class="text-3xl font-extrabold text-navy mb-1">{{ site.visa_success_rate }}%</div>
+          <div class="text-sm text-navy/70">Visa Success Rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Mission, Vision, Values #}
+<section class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <span class="section-tag">OUR FOUNDATION</span>
+      <h2 class="text-3xl font-bold text-navy mt-1">Mission, Vision & Values</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 mb-12">
+      <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+        <div class="w-12 h-12 bg-teal/10 rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-navy mb-3">Our Mission</h3>
+        <p class="text-gray-600">To bridge the gap between global skilled talent and Australian employers through structured training, ethical recruitment, and visa-backed placement.</p>
+      </div>
+      <div class="bg-navy rounded-2xl p-8 text-white">
+        <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold mb-3">Our Vision</h3>
+        <p class="text-gray-300">To be the most trusted specialist recruitment agency in Queensland for employer-sponsored skilled migration, with the bakery industry as our flagship success story.</p>
+      </div>
+    </div>
+
+    {# Values #}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for value, desc in "Integrity,Transparent process honest advice — always.|Excellence,We only place workers we believe in.|Compliance First,Every placement follows Australian visa law.|Community,We invest in workers long-term success not just their placement.|Partnership,We grow when our clients and candidates grow.|Innovation,The baker training pipeline is just the beginning."|split:"|" %}
+      <div class="bg-white rounded-xl p-5 border border-gray-100 shadow-sm flex gap-3">
+        <div class="w-8 h-8 bg-gold/10 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5">
+          <svg class="w-4 h-4 text-gold-dark" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        </div>
+        <div>
+          <div class="font-bold text-navy text-sm">{{ value }}</div>
+          <div class="text-gray-600 text-sm mt-0.5">{{ desc }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Team #}
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <span class="section-tag">OUR TEAM</span>
+      <h2 class="text-3xl font-bold text-navy mt-1">Meet the Team</h2>
+      <p class="text-gray-500 mt-2">Team details coming soon — client to supply names, photos, and bios.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for role in "Director / Founder,Recruitment Manager,Migration Liaison"|split:"," %}
+      <div class="bg-gray-50 rounded-2xl p-6 text-center border border-dashed border-gray-200">
+        <div class="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+          <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        </div>
+        <div class="text-sm font-semibold text-gray-400 uppercase tracking-wider">{{ role }}</div>
+        <p class="text-xs text-gray-400 mt-1">Photo & bio to be supplied by client</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Accreditations #}
+<section class="py-12 bg-gray-50 border-t border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8">
+      <span class="section-tag">PARTNERS & ACCREDITATIONS</span>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="bg-white rounded-xl p-5 border border-dashed border-gray-200 text-center">
+        <div class="text-gray-400 text-sm">Migration Agent Partner<br><span class="text-xs">MARN: [To be supplied by client]</span></div>
+      </div>
+      <div class="bg-white rounded-xl p-5 border border-dashed border-gray-200 text-center">
+        <div class="text-gray-400 text-sm">Industry Membership<br><span class="text-xs">e.g. RCSA, ARA — to be supplied</span></div>
+      </div>
+      <div class="bg-white rounded-xl p-5 border border-dashed border-gray-200 text-center">
+        <div class="text-gray-400 text-sm">Baker Training School<br><span class="text-xs">Nepal — name to be supplied</span></div>
+      </div>
+    </div>
+    <div class="mt-8 text-center">
+      <p class="text-sm text-gray-500 italic max-w-2xl mx-auto">{{ site.acknowledgement_of_country }}</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

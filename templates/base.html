@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  {# SEO Meta #}
+  <title>{% block title %}SkillsConnect Recruitment | Skilled Worker Placement & 482 Visa Specialists | Gold Coast{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}SkillsConnect Recruitment connects skilled workers with Australian employers via 482 employer-sponsored visas. Baker training pipeline, aged care, and healthcare staffing. Gold Coast, QLD.{% endblock %}">
+  <meta name="keywords" content="{% block meta_keywords %}skilled worker recruitment australia, 482 visa employer sponsor gold coast, baker recruitment australia, aged care worker placement queensland{% endblock %}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+  {# Open Graph #}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}SkillsConnect Recruitment{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Gold Coast's specialist recruitment agency for employer-sponsored skilled workers and the Baker Training Pipeline.{% endblock %}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:site_name" content="SkillsConnect Recruitment">
+
+  {# Fonts #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  {# Tailwind CSS CDN (Play CDN for development) #}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:  { DEFAULT: '#0f2545', dark: '#0a1a30', light: '#1a3a6e' },
+            teal:  { DEFAULT: '#14919b', dark: '#0f7a82', light: '#1fb8c4' },
+            gold:  { DEFAULT: '#e9a824', dark: '#d4941d', light: '#f0bc4a' },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  {# Custom CSS #}
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-white font-sans antialiased">
+
+  {# Navigation #}
+  {% include 'components/navbar.html' %}
+
+  {# Django Messages #}
+  {% if messages %}
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    {% for message in messages %}
+    <div class="auto-dismiss {% if message.tags == 'success' %}alert-success{% else %}alert-error{% endif %}">
+      <div class="flex items-start gap-3">
+        <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+          {% if message.tags == 'success' %}
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          {% else %}
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+          {% endif %}
+        </svg>
+        <span>{{ message }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# Main Content #}
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {# Footer #}
+  {% include 'components/footer.html' %}
+
+  {# Scroll to top #}
+  <button id="scroll-top" class="scroll-top-btn" aria-label="Scroll to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+    </svg>
+  </button>
+
+  {# Main JS #}
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

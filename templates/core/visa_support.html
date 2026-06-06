@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static sc_tags %}
+
+{% block title %}Employer-Sponsored Visa Support | 482 TSS Visa | SkillsConnect Recruitment{% endblock %}
+{% block meta_description %}SkillsConnect Recruitment partners with registered migration agents to manage the 482 Temporary Skills Shortage visa for employers and candidates across Queensland and Australia.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="section-tag section-tag-gold">VISA SUPPORT</span>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white mt-2 mb-4">Employer-Sponsored Visa Support — From Application to Approval.</h1>
+    <p class="text-gray-300 text-lg max-w-2xl">The 482 Temporary Skill Shortage visa is the key pathway for most SkillsConnect placements. We partner with registered migration agents to manage every step — for both employers and workers.</p>
+  </div>
+</section>
+
+{# 482 Info #}
+<section class="py-16 bg-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <span class="section-tag">482 TSS VISA</span>
+      <h2 class="text-3xl font-bold text-navy mt-1">What is the 482 Temporary Skills Shortage Visa?</h2>
+    </div>
+
+    <div class="space-y-4">
+      {% for qa in visa_faqs %}
+      <div class="bg-gray-50 rounded-xl border border-gray-100 overflow-hidden">
+        <div class="p-5 flex gap-4">
+          <div class="w-8 h-8 bg-teal/10 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-navy text-sm mb-1">{{ qa.question }}</h3>
+            <p class="text-gray-600 text-sm">{{ qa.answer }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {# Disclaimer #}
+    <div class="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-5">
+      <div class="flex gap-3">
+        <svg class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+        <p class="text-amber-800 text-sm"><strong>Important Disclaimer:</strong> SkillsConnect Recruitment is NOT a registered migration agent. All visa and immigration advice is provided by our registered migration agent partners. For formal visa lodgement and immigration advice, you will be referred to our licensed migration partner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# CTAs #}
+<section class="py-12 bg-gray-50 border-t border-gray-100">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-6">
+    <div class="bg-navy text-white rounded-2xl p-7 text-center">
+      <h3 class="text-xl font-bold mb-3">For Employers</h3>
+      <p class="text-gray-300 text-sm mb-5">Find out if your business qualifies as a 482 sponsor and how to start the process.</p>
+      <a href="{% url 'employers:for_employers' %}" class="btn-gold">Book a Free Consultation &rarr;</a>
+    </div>
+    <div class="bg-teal text-white rounded-2xl p-7 text-center">
+      <h3 class="text-xl font-bold mb-3">For Candidates</h3>
+      <p class="text-gray-100 text-sm mb-5">Check if your occupation is on the Skilled Occupation List and start your Australian journey.</p>
+      <a href="{% url 'candidates:for_candidates' %}" class="bg-white text-teal font-bold px-6 py-2.5 rounded-md hover:bg-gray-50 transition-colors inline-block">Check Your Occupation &rarr;</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

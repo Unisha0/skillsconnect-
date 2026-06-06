@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Australian Jobs for Skilled Workers | SkillsConnect Recruitment{% endblock %}
+{% block meta_description %}Browse current job opportunities in Australia — bakery, aged care, healthcare, and hospitality roles. Visa-sponsored positions available.{% endblock %}
+
+{% block content %}
+
+{# Page Hero #}
+<section class="page-hero text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="section-tag section-tag-gold">OPEN POSITIONS</span>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white mt-2 mb-4">Find Your Next Role in Australia</h1>
+    <p class="text-gray-300 text-lg">Browse {{ total_count }} open position{{ total_count|pluralize }} across bakery, aged care, healthcare, and hospitality.</p>
+  </div>
+</section>
+
+{# Search & Filters #}
+<section class="bg-white border-b border-gray-100 py-6 sticky top-16 z-30 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <form method="get" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <input type="text" name="q" value="{{ filters.q }}" placeholder="Keyword or job title..."
+             class="form-input lg:col-span-2">
+      <select name="category" class="form-input">
+        <option value="">All Industries</option>
+        {% for cat in categories %}
+        <option value="{{ cat.slug }}" {% if filters.category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+      <select name="location" class="form-input">
+        <option value="">All Locations</option>
+        {% for loc in location_choices %}
+        <option value="{{ loc.0 }}" {% if filters.location == loc.0 %}selected{% endif %}>{{ loc.1 }}</option>
+        {% endfor %}
+      </select>
+      <div class="flex gap-2">
+        <button type="submit" class="btn-primary flex-1 justify-center">Search</button>
+        <button type="button" id="clear-filters" class="btn-outline px-3" title="Clear filters">✕</button>
+      </div>
+    </form>
+    <div class="flex flex-wrap gap-3 mt-3 text-sm">
+      <span class="text-gray-500">Filter:</span>
+      {% for type_val, type_label in job_type_choices %}
+      <a href="?{% if filters.q %}q={{ filters.q }}&{% endif %}{% if filters.category %}category={{ filters.category }}&{% endif %}job_type={{ type_val }}"
+         class="{% if filters.job_type == type_val %}bg-teal text-white{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %} px-3 py-1 rounded-full transition-colors">{{ type_label }}</a>
+      {% endfor %}
+      <a href="?{% if filters.q %}q={{ filters.q }}&{% endif %}{% if filters.category %}category={{ filters.category }}&{% endif %}visa=1"
+         class="{% if filters.visa == '1' %}bg-teal text-white{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %} px-3 py-1 rounded-full transition-colors">482 Visa Sponsored</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-10 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    {# Featured Jobs #}
+    {% if featured_jobs %}
+    <div class="mb-8">
+      <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Featured Jobs</h2>
+      <div class="space-y-4">
+        {% for job in featured_jobs %}
+        <a href="{{ job.get_absolute_url }}" class="job-card featured bg-white rounded-xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4 block">
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="badge-featured">⭐ Featured</span>
+              {% if job.visa_sponsorship %}<span class="badge-visa">482 Visa Sponsored</span>{% endif %}
+              <span class="badge-type">{{ job.get_job_type_display }}</span>
+            </div>
+            <h3 class="font-bold text-navy text-lg">{{ job.title }}</h3>
+            <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-500 mt-1">
+              <span>📍 {{ job.location }}</span>
+              <span>{{ job.company_display }}</span>
+              <span>💰 {{ job.salary_range_display }}</span>
+              <span class="text-gray-400">{{ job.posted_date|timesince }} ago</span>
+            </div>
+          </div>
+          <div class="flex-shrink-0">
+            <span class="btn-primary text-sm py-2 px-5">Apply Now</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {# Regular Jobs #}
+    {% if jobs %}
+    <div>
+      <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">
+        {% if featured_jobs %}All Jobs{% else %}Job Listings{% endif %}
+      </h2>
+      <div class="space-y-3">
+        {% for job in jobs %}
+        <a href="{{ job.get_absolute_url }}" class="job-card bg-white rounded-xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4 block">
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              {% if job.visa_sponsorship %}<span class="badge-visa">482 Visa Sponsored</span>{% endif %}
+              <span class="badge-type">{{ job.get_job_type_display }}</span>
+              {% if job.category %}<span class="text-xs text-gray-400">{{ job.category.name }}</span>{% endif %}
+            </div>
+            <h3 class="font-semibold text-navy">{{ job.title }}</h3>
+            <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-500 mt-1">
+              <span>📍 {{ job.location }}</span>
+              <span>{{ job.company_display }}</span>
+              <span>💰 {{ job.salary_range_display }}</span>
+              <span class="text-gray-400">{{ job.posted_date|timesince }} ago</span>
+            </div>
+          </div>
+          <div class="flex-shrink-0 text-teal font-medium text-sm">View &rarr;</div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% else %}
+    {# Empty State #}
+    <div class="bg-white rounded-2xl p-12 text-center border border-dashed border-gray-200">
+      <svg class="w-12 h-12 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      <h3 class="font-bold text-navy text-lg mb-2">No jobs match your search right now.</h3>
+      <p class="text-gray-500 mb-6">Register your interest and we'll contact you when a matching role is posted.</p>
+      <a href="{% url 'candidates:for_candidates' %}" class="btn-primary">Register Your Profile &rarr;</a>
+    </div>
+    {% endif %}
+
+    {# Bottom CTA #}
+    <div class="mt-10 bg-navy text-white rounded-2xl p-8 text-center">
+      <h3 class="text-xl font-bold mb-2">Can't find what you're looking for?</h3>
+      <p class="text-gray-300 mb-5">Register your profile and our team will match you to opportunities as they arise.</p>
+      <a href="{% url 'candidates:for_candidates' %}" class="btn-gold">Register Your Profile &rarr;</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,124 @@
+{% load static %}
+<footer class="footer-main text-gray-300">
+
+  {# CTA Strip #}
+  <div class="bg-navy border-t border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Ready to Build Your Team or Start Your Career?</h2>
+      <p class="text-gray-300 mb-6 text-lg">Talk to our team today. Gold Coast office — {{ site.phone }}</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="{% url 'employers:for_employers' %}" class="btn-gold">Post a Job</a>
+        <a href="{% url 'candidates:for_candidates' %}" class="btn-outline-white">Apply Now</a>
+      </div>
+    </div>
+  </div>
+
+  {# Main Footer #}
+  <div class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        {# Column 1 — Brand #}
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 bg-teal rounded-md flex items-center justify-center font-bold text-lg text-white">SC</div>
+            <div class="leading-tight text-white">
+              <div class="font-bold text-base tracking-tight">SkillsConnect</div>
+              <div class="text-xs text-teal-light tracking-widest uppercase">Recruitment</div>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed text-gray-400 mb-4">{{ site.tagline }}</p>
+          <div class="flex gap-3">
+            {% if site.facebook_url %}
+            <a href="{{ site.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook" class="text-gray-400 hover:text-teal transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            {% endif %}
+            {% if site.instagram_url %}
+            <a href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram" class="text-gray-400 hover:text-teal transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </a>
+            {% endif %}
+            {% if site.linkedin_url %}
+            <a href="{{ site.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-gray-400 hover:text-teal transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+
+        {# Column 2 — Quick Links #}
+        <div>
+          <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Quick Links</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="{% url 'core:home' %}" class="hover:text-teal transition-colors">Home</a></li>
+            <li><a href="{% url 'core:about' %}" class="hover:text-teal transition-colors">About Us</a></li>
+            <li><a href="{% url 'employers:for_employers' %}" class="hover:text-teal transition-colors">For Employers</a></li>
+            <li><a href="{% url 'candidates:for_candidates' %}" class="hover:text-teal transition-colors">For Candidates</a></li>
+            <li><a href="{% url 'baker:baker_program' %}" class="hover:text-teal transition-colors">Baker Program</a></li>
+            <li><a href="{% url 'industries:industries' %}" class="hover:text-teal transition-colors">Industries</a></li>
+            <li><a href="{% url 'jobs:list' %}" class="hover:text-teal transition-colors">Browse Jobs</a></li>
+            <li><a href="{% url 'contact:contact' %}" class="hover:text-teal transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        {# Column 3 — Services #}
+        <div>
+          <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Services</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="{% url 'employers:for_employers' %}" class="hover:text-teal transition-colors">Workforce Solutions</a></li>
+            <li><a href="{% url 'core:visa_support' %}" class="hover:text-teal transition-colors">482 Visa Support</a></li>
+            <li><a href="{% url 'baker:baker_program' %}" class="hover:text-teal transition-colors">Baker Pipeline</a></li>
+            <li><a href="{% url 'industries:industries' %}" class="hover:text-teal transition-colors">Aged Care Staffing</a></li>
+            <li><a href="{% url 'industries:industries' %}" class="hover:text-teal transition-colors">Healthcare Staffing</a></li>
+            <li><a href="{% url 'core:process' %}" class="hover:text-teal transition-colors">Our Process</a></li>
+            <li><a href="{% url 'core:success_stories' %}" class="hover:text-teal transition-colors">Success Stories</a></li>
+            <li><a href="{% url 'faqs:faqs' %}" class="hover:text-teal transition-colors">FAQs</a></li>
+          </ul>
+        </div>
+
+        {# Column 4 — Contact #}
+        <div>
+          <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Contact Us</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <a href="tel:{{ site.phone }}" class="hover:text-teal transition-colors">{{ site.phone }}</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <a href="mailto:{{ site.email }}" class="hover:text-teal transition-colors">{{ site.email }}</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span class="text-gray-400">{{ site.address }}</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span class="text-gray-400">Mon–Fri: 9:00am – 5:30pm AEST<br>Sat: By appointment</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# Bottom Bar #}
+  <div class="border-t border-white/10 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {# Acknowledgement of Country #}
+      <p class="text-xs text-gray-500 text-center mb-4 max-w-3xl mx-auto">{{ site.acknowledgement_of_country }}</p>
+
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-500">
+        <div class="flex items-center gap-4">
+          <span>&copy; {% now "Y" %} SkillsConnect Recruitment. All rights reserved.</span>
+          <span class="hidden sm:inline text-gray-600">|</span>
+          <a href="#" class="hover:text-teal transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-teal transition-colors">Terms of Service</a>
+        </div>
+        <p class="text-gray-600 italic">SkillsConnect Recruitment is not a registered migration agent. All visa advice is provided by our registered migration agent partners.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>

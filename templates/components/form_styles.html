@@ -1,0 +1,38 @@
+{# Reusable block to apply form field styles via JS after render #}
+{% block extra_head %}
+<style>
+  input[type="text"], input[type="email"], input[type="tel"], input[type="number"],
+  textarea, select {
+    display: block;
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border: 1.5px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 0.9375rem;
+    background: #fff;
+    color: #2d3748;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus,
+  input[type="number"]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #14919b;
+    box-shadow: 0 0 0 3px rgba(20,145,155,0.15);
+  }
+  input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    border: 1.5px dashed #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    color: #718096;
+  }
+  input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: #14919b;
+  }
+  ul.errorlist { display: none; }
+</style>
+{% endblock %}
